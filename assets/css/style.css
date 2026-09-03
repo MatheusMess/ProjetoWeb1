@@ -4,6 +4,7 @@
     --text-white: #fff;
     --bg-button: #333;
     --bg-hero: #222;
+    --border-light: rgba(255, 255, 255, 0.3);
 }
 
 * {
@@ -52,12 +53,78 @@
 
 .hero{
     background-color: var(--bg-hero);
-    padding: 80px 0;
+    padding: 80px 0 0px;
     display: flex;
     align-items: center;
     flex-direction: column;
 
     .title{
+        color: var(--text-white);
+        margin-bottom: 15px;
+        .highlight{
+            background-image: linear-gradient(to left, #cc1fc3, red);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    }
+    .description{
         color: var(--text-grey);
+        margin-bottom: 25px;
+    }
+    .search{
+        border-radius: 30px;
+        padding: 10px 15px;
+        background-color: var(--bg-button);
+        border: 1px solid var(--border-light);
+        color: var(--text-white);
+        outline: none;
+        transition: 0.3s;
+        max-width: 50%;
+        width: 100%;
+
+        &::placeholder{
+            color: #cc1fc3;
+        }
+        
+        &:focus{
+            border-color: #cc1fc3;
+        }
+    }
+}
+.events{
+    padding: 30px 0;
+    background-color: var(--bg-hero);
+
+    .filter{
+        display: flex;
+        justify-content: center;
+
+        .filter-list{
+            display: flex;
+            list-style: none;
+            gap: 5px;
+
+            .item{
+                padding: 5px 10px;;
+                border: 1px solid var(--border-light);
+                border-radius: 20px;
+                font-size: 11px;
+                color: var(--text-white);
+                cursor: pointer;
+                transition: 0.3s;
+
+                &.active{
+                    background-color:#cc1fc3;
+                    border-color: #cc1fc3;
+                    color: var(--text-white);
+                }
+
+                &:hover{
+                    color: var(--text-white);
+                    border-color: #cc1fc3;
+                }
+            }
+        }
     }
 }
